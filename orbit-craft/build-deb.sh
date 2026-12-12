@@ -1,19 +1,28 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 
-ROOT="$(cd -- "$(dirname -- "$0")" && pwd)"
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 VERSION="${1:-0.1.0}"
-PKG="orbit-craft_${VERSION}_all"
-STAGE="$ROOT/dist/$PKG"
+PACKAGE="orbit-craft"
+OUTPUT="$ROOT/dist/${PACKAGE}_${VERSION}_all.deb"
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
 
-command -v dpkg-deb >/dev/null 2>&1 || {
-  echo "dpkg-deb manque. Installe dpkg (Debian, Ubuntu ou Linux Mint)."
+if ! command -v dpkg-deb >/dev/null 2>&1; then
+  echo "ERREUR : dpkg-deb est absent."
+  echo "Installe-le avec : sudo apt install dpkg-dev"
   exit 1
-}
+fi
 
-rm -rf "$STAGE"
+for file in orbit-craft.py apps.json; do
+  if [[ ! -f "$ROOT/$file" ]]; then
+    echo "ERREUR : fichier manquant : $ROOT/$file"
+    exit 1
+  fi
+done
+
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/share/orbit-craft" \
-         "$STAGE/usr/bin" "$STAGE/usr/share/applications"
+         "$STAGE/usr/bin" "$STAGE/usr/share/applications" "$ROOT/dist"
 
 install -m 755 "$ROOT/orbit-craft.py" "$STAGE/usr/share/orbit-craft/orbit-craft.py"
 install -m 644 "$ROOT/apps.json" "$STAGE/usr/share/orbit-craft/apps.json"
@@ -47,6 +56,8 @@ Description: ORBIT CRAFT creative suite launcher
  Lightweight launcher for the ORBIT CRAFT Linux creative suite.
 CONTROL
 
-mkdir -p "$ROOT/dist"
-dpkg-deb --root-owner-group --build "$STAGE" "$ROOT/dist/orbit-craft_${VERSION}_all.deb"
-echo "Paquet créé : $ROOT/dist/orbit-craft_${VERSION}_all.deb"
+dpkg-deb --build --root-owner-group "$STAGE" "$OUTPUT"
+dpkg-deb --info "$OUTPUT" >/dev/null
+echo
+echo "SUCCES : paquet Debian créé et vérifié :"
+echo "$OUTPUT"

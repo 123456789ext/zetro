@@ -8,12 +8,12 @@ Build a family of native Linux applications with a shared launcher and consisten
 
 ## Current status
 
-This is the initial project scaffold, not a finished suite. The first deliverable is **ORBIT CRAFT Hub**, a lightweight Python/Tkinter launcher. The creative applications listed in the catalog are roadmap entries and are not implemented yet.
+The project now contains **ORBIT CRAFT Hub**, **ORBIT Photo**, and **ORBIT Vector**. Photo and Vector are early, functional first versions; the other applications remain roadmap entries.
 
 ## Applications roadmap
 
-- ORBIT Photo — raster image editing
-- ORBIT Vector — vector illustration (SVG)
+- **ORBIT Photo — implemented (early version):** open common raster images, rotate, mirror, grayscale, blur, undo the last operation, and export PNG/JPEG/WEBP/BMP.
+- **ORBIT Vector — implemented (early version):** draw rectangles, ellipses, lines and text; open and export basic SVG files.
 - ORBIT Film — video editing
 - ORBIT Light — photo library and RAW workflow
 - ORBIT PDF — PDF reading and page operations
@@ -67,7 +67,7 @@ sudo apt install dpkg-dev
 sudo apt install ./dist/orbit-craft_0.1.0_all.deb
 ```
 
-The package installs the Hub in `/usr/share/orbit-craft` and the command `orbit-craft`. It declares Python 3 and Tkinter as dependencies. GitHub Actions also builds the DEB package and publishes it as a workflow artifact.
+The package installs the Hub plus `orbit-photo` and `orbit-vector` commands, with desktop-menu entries. Dependencies include Python 3, Tkinter and Pillow (`python3-pil`). GitHub Actions also builds the DEB package and publishes it as a workflow artifact.
 
 The DEB is suitable for Debian-based distributions. RPM and portable AppImage packages are planned separately; they are not available yet.
 

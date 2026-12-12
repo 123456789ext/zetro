@@ -1,83 +1,41 @@
 # ORBIT CRAFT
 
-**A Linux-first creative suite project.** Independent software inspired by the broad workflow coverage of creative suites such as ArtCraft. This project is not affiliated with ArtCraft.
+Linux-first suite of independent desktop applications.
 
-## Goal
+## Applications
 
-Build a family of native Linux applications with a shared launcher and consistent design. Target distributions include Debian/Ubuntu, Linux Mint, Fedora, openSUSE and Arch-based systems.
+- **ORBIT Photo** — early raster editor.
+- **ORBIT Vector** — early basic SVG editor.
+- **ORBIT Converter** — inspect Windows PE executables and rebuild supported projects from source into Debian packages.
 
-## Current status
+## ORBIT Converter: limitations
 
-The project now contains **ORBIT CRAFT Hub**, **ORBIT Photo**, and **ORBIT Vector**. Photo and Vector are early, functional first versions; the other applications remain roadmap entries.
+A Windows `.exe` is compiled for Windows APIs and cannot generally be converted into a native Linux executable from the EXE alone. ORBIT Converter has two workflows:
 
-## Applications roadmap
+1. **EXE analysis:** reads PE headers, architecture, sections, probable .NET/PyInstaller markers and DLL names. It does not convert the binary.
+2. **Native rebuild:** compiles supplied source projects using CMake, Meson, Make or Cargo, then packages the resulting Linux executable into a `.deb`.
 
-- **ORBIT Photo — implemented (early version):** open common raster images, rotate, mirror, grayscale, blur, undo the last operation, and export PNG/JPEG/WEBP/BMP.
-- **ORBIT Vector — implemented (early version):** draw rectangles, ellipses, lines and text; open and export basic SVG files.
-- ORBIT Film — video editing
-- ORBIT Light — photo library and RAW workflow
-- ORBIT PDF — PDF reading and page operations
-- ORBIT Effects — motion graphics
-- ORBIT Animate — 2D animation
-- ORBIT Design — page layout and publishing
-- ORBIT Fig — UI/UX mockups and prototyping
-- ORBIT Texture — 3D texture painting
-- ORBIT Material — procedural materials
-- ORBIT Sound — audio recording and editing
-- ORBIT Writer — documents
-- ORBIT Slides — presentations
-- ORBIT CAD — technical drawing
-- ORBIT Grid — spreadsheets
+The source rebuild targets Debian/Ubuntu/Linux Mint x86_64. The user must provide the exact relative path to the compiled executable. Windows-only APIs may need manual porting; development dependencies may be required. Review unknown source code before compiling it.
 
-## Compatibility strategy
-
-- Prefer Rust for native applications.
-- Keep application logic independent of a particular Linux distribution.
-- Use standard file formats and documented import/export behavior.
-- Publish portable AppImage builds where practical, plus Flatpak and native DEB/RPM packages.
-- Avoid depending on Linux Mint-specific components.
-- Build and test on x86_64 first; consider ARM64 after the first stable release.
-
-## Run the Hub from source
-
-Requirements: Python 3 and Tkinter.
+## Run from source
 
 ```bash
 python3 orbit-craft.py
+python3 orbit-converter.py
 ```
 
-On some distributions Tkinter is a separate package (for example `python3-tk` on Debian/Ubuntu).
+Install build tools as needed: `cmake`, `meson`, `make`, `cargo`, and `dpkg-dev`.
 
-## Install for the current user
-
-```bash
-chmod +x install.sh
-./install.sh
-```
-
-This installs the Hub under `~/.local/share/orbit-craft` and creates a desktop launcher under `~/.local/share/applications`. It does not need root privileges.
-
-## Installable Linux package
-
-A Debian package can be built on Debian, Ubuntu or Linux Mint:
+## Build and install the Debian package
 
 ```bash
-sudo apt install dpkg-dev
+sudo apt install dpkg-dev python3-tk python3-pil
 ./build-deb.sh
 sudo apt install ./dist/orbit-craft_0.1.0_all.deb
 ```
 
-The package installs the Hub plus `orbit-photo` and `orbit-vector` commands, with desktop-menu entries. Dependencies include Python 3, Tkinter and Pillow (`python3-pil`). GitHub Actions also builds the DEB package and publishes it as a workflow artifact.
-
-The DEB is suitable for Debian-based distributions. RPM and portable AppImage packages are planned separately; they are not available yet.
-
-## Development principles
-
-- No copied third-party source code without checking its license and preserving required notices.
-- No claims that roadmap applications are complete until they are implemented and tested.
-- Keep the Hub usable even when individual applications are not installed.
-- Track supported formats, dependencies, and tested distributions per application.
+The DEB contains the Hub, Photo, Vector and Converter launchers. RPM and AppImage builds are not included yet.
 
 ## License
 
-The original ORBIT CRAFT scaffold is licensed under the MIT License. Third-party dependencies and future integrations retain their own licenses.
+The original ORBIT CRAFT scaffold is MIT licensed. Third-party dependencies and future integrations retain their own licenses.

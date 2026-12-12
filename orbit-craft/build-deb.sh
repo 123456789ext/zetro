@@ -5,17 +5,18 @@ VERSION="${1:-0.1.0}"
 OUTPUT="$ROOT/dist/orbit-craft_${VERSION}_all.deb"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-
 command -v dpkg-deb >/dev/null 2>&1 || { echo "ERREUR : installe dpkg-dev."; exit 1; }
-for file in orbit-craft.py orbit-photo.py orbit-vector.py apps.json; do
+for file in orbit-craft.py orbit-photo.py orbit-vector.py orbit-converter.py apps.json; do
   [[ -f "$ROOT/$file" ]] || { echo "ERREUR : fichier manquant : $ROOT/$file"; exit 1; }
 done
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/share/orbit-craft" "$STAGE/usr/bin" "$STAGE/usr/share/applications" "$ROOT/dist"
 install -m 644 "$ROOT/orbit-craft.py" "$ROOT/apps.json" "$STAGE/usr/share/orbit-craft/"
-for app in photo vector; do
+for app in photo vector converter; do
   install -m 755 "$ROOT/orbit-$app.py" "$STAGE/usr/share/orbit-craft/orbit-$app.py"
   printf '#!/bin/sh\nexec python3 /usr/share/orbit-craft/orbit-%s.py "$@"\n' "$app" > "$STAGE/usr/bin/orbit-$app"
   chmod 755 "$STAGE/usr/bin/orbit-$app"
+  title="ORBIT $app"
+  printf '[Desktop Entry]\nType=Application\nName=%s\nExec=orbit-%s\nTerminal=false\nCategories=Development;Utility;\nStartupNotify=true\n' "$title" "$app" > "$STAGE/usr/share/applications/orbit-$app.desktop"
 done
 cat > "$STAGE/usr/bin/orbit-craft" <<'LAUNCHER'
 #!/bin/sh
@@ -32,12 +33,6 @@ Terminal=false
 Categories=Graphics;Office;AudioVideo;
 StartupNotify=true
 DESKTOP
-for app in photo vector; do
-  title="ORBIT $app"
-  [[ "$app" == "photo" ]] && title="ORBIT Photo"
-  [[ "$app" == "vector" ]] && title="ORBIT Vector"
-  printf '[Desktop Entry]\nType=Application\nName=%s\nExec=orbit-%s\nTerminal=false\nCategories=Graphics;\nStartupNotify=true\n' "$title" "$app" > "$STAGE/usr/share/applications/orbit-$app.desktop"
-done
 cat > "$STAGE/DEBIAN/control" <<CONTROL
 Package: orbit-craft
 Version: $VERSION
@@ -47,7 +42,7 @@ Architecture: all
 Depends: python3, python3-tk, python3-pil
 Maintainer: ORBIT CRAFT Contributors
 Description: ORBIT CRAFT creative applications
- Linux creative suite launcher with raster and SVG editors.
+ Linux creative suite with raster, SVG and source-to-package tools.
 CONTROL
 dpkg-deb --build --root-owner-group "$STAGE" "$OUTPUT"
 dpkg-deb --info "$OUTPUT" >/dev/null

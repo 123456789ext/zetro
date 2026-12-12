@@ -57,6 +57,20 @@ chmod +x install.sh
 
 This installs the Hub under `~/.local/share/orbit-craft` and creates a desktop launcher under `~/.local/share/applications`. It does not need root privileges.
 
+## Installable Linux package
+
+A Debian package can be built on Debian, Ubuntu or Linux Mint:
+
+```bash
+sudo apt install dpkg-dev
+./build-deb.sh
+sudo apt install ./dist/orbit-craft_0.1.0_all.deb
+```
+
+The package installs the Hub in `/usr/share/orbit-craft` and the command `orbit-craft`. It declares Python 3 and Tkinter as dependencies. GitHub Actions also builds the DEB package and publishes it as a workflow artifact.
+
+The DEB is suitable for Debian-based distributions. RPM and portable AppImage packages are planned separately; they are not available yet.
+
 ## Development principles
 
 - No copied third-party source code without checking its license and preserving required notices.

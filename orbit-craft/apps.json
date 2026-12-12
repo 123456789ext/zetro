@@ -2,21 +2,117 @@
   "suite": "ORBIT CRAFT",
   "version": "0.1.0",
   "applications": [
-    {"id":"photo","name":"ORBIT Photo","description":"Retouche et composition d’images","status":"planned","command":null},
-    {"id":"vector","name":"ORBIT Vector","description":"Illustration vectorielle et SVG","status":"planned","command":null},
-    {"id":"film","name":"ORBIT Film","description":"Montage vidéo multipiste","status":"planned","command":null},
-    {"id":"light","name":"ORBIT Light","description":"Bibliothèque photo et développement RAW","status":"planned","command":null},
-    {"id":"pdf","name":"ORBIT PDF","description":"Lecture et organisation de PDF","status":"planned","command":null},
-    {"id":"effects","name":"ORBIT Effects","description":"Effets visuels et motion design","status":"planned","command":null},
-    {"id":"animate","name":"ORBIT Animate","description":"Animation 2D","status":"planned","command":null},
-    {"id":"design","name":"ORBIT Design","description":"Mise en page et publication","status":"planned","command":null},
-    {"id":"fig","name":"ORBIT Fig","description":"Maquettes d’interfaces et prototypes","status":"planned","command":null},
-    {"id":"texture","name":"ORBIT Texture","description":"Peinture de textures 3D","status":"planned","command":null},
-    {"id":"material","name":"ORBIT Material","description":"Création de matériaux procéduraux","status":"planned","command":null},
-    {"id":"sound","name":"ORBIT Sound","description":"Enregistrement et édition audio","status":"planned","command":null},
-    {"id":"writer","name":"ORBIT Writer","description":"Traitement de texte","status":"planned","command":null},
-    {"id":"slides","name":"ORBIT Slides","description":"Présentations","status":"planned","command":null},
-    {"id":"cad","name":"ORBIT CAD","description":"Dessin technique et CAO","status":"planned","command":null},
-    {"id":"grid","name":"ORBIT Grid","description":"Tableur et analyse de données","status":"planned","command":null}
+    {
+      "id": "photo",
+      "name": "ORBIT Photo",
+      "description": "Ouvrir, retoucher, pivoter et exporter des images",
+      "status": "implemented",
+      "command": "orbit-photo"
+    },
+    {
+      "id": "vector",
+      "name": "ORBIT Vector",
+      "description": "Créer des formes et du texte, ouvrir et exporter des dessins SVG",
+      "status": "implemented",
+      "command": "orbit-vector"
+    },
+    {
+      "id": "film",
+      "name": "ORBIT Film",
+      "description": "Montage vidéo multipiste",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "light",
+      "name": "ORBIT Light",
+      "description": "Bibliothèque photo et développement RAW",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "pdf",
+      "name": "ORBIT PDF",
+      "description": "Lecture et organisation de PDF",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "effects",
+      "name": "ORBIT Effects",
+      "description": "Effets visuels et motion design",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "animate",
+      "name": "ORBIT Animate",
+      "description": "Animation 2D",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "design",
+      "name": "ORBIT Design",
+      "description": "Mise en page et publication",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "fig",
+      "name": "ORBIT Fig",
+      "description": "Maquettes d’interfaces et prototypes",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "texture",
+      "name": "ORBIT Texture",
+      "description": "Peinture de textures 3D",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "material",
+      "name": "ORBIT Material",
+      "description": "Création de matériaux procéduraux",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "sound",
+      "name": "ORBIT Sound",
+      "description": "Enregistrement et édition audio",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "writer",
+      "name": "ORBIT Writer",
+      "description": "Traitement de texte",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "slides",
+      "name": "ORBIT Slides",
+      "description": "Présentations",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "cad",
+      "name": "ORBIT CAD",
+      "description": "Dessin technique et CAO",
+      "status": "planned",
+      "command": null
+    },
+    {
+      "id": "grid",
+      "name": "ORBIT Grid",
+      "description": "Tableur et analyse de données",
+      "status": "planned",
+      "command": null
+    }
   ]
 }
